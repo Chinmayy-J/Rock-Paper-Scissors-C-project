@@ -1,0 +1,126 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main()
+{
+    int player, computer;
+    int playerScore = 0;
+    int computerScore = 0;
+    int rounds = 1;
+    int choice;
+
+    srand(time(0));
+
+    printf("=================================\n");
+    printf("     ROCK PAPER SCISSORS GAME\n");
+    printf("=================================\n");
+
+    do
+    {
+        printf("\nROUND %d\n", rounds);
+
+        printf("\nChoose your option:\n");
+        printf("1. Rock\n");
+        printf("2. Paper\n");
+        printf("3. Scissors\n");
+        printf("Enter your choice: ");
+        scanf("%d", &player);
+
+        if (player < 1 || player > 3)
+        {
+            printf("Invalid choice! Try again.\n");
+            continue;
+        }
+
+        computer = (rand() % 3) + 1;
+
+        printf("\nYou selected: ");
+
+        switch (player)
+        {
+            case 1:
+                printf("Rock\n");
+                break;
+
+            case 2:
+                printf("Paper\n");
+                break;
+
+            case 3:
+                printf("Scissors\n");
+                break;
+        }
+
+        printf("Computer selected: ");
+
+        switch (computer)
+        {
+            case 1:
+                printf("Rock\n");
+                break;
+
+            case 2:
+                printf("Paper\n");
+                break;
+
+            case 3:
+                printf("Scissors\n");
+                break;
+        }
+
+        if (player == computer)
+        {
+            printf("\nResult: It's a Draw!\n");
+        }
+        else if ((player == 1 && computer == 3) ||
+                 (player == 2 && computer == 1) ||
+                 (player == 3 && computer == 2))
+        {
+            printf("\nResult: You Win!\n");
+            playerScore++;
+        }
+        else
+        {
+            printf("\nResult: Computer Wins!\n");
+            computerScore++;
+        }
+
+        printf("\nYour Score: %d", playerScore);
+        printf("\nComputer Score: %d\n", computerScore);
+
+        rounds++;
+
+        printf("\nDo you want to play again?\n");
+        printf("1. Yes\n");
+        printf("0. No\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+    } while (choice == 1);
+
+    printf("\n=================================\n");
+    printf("          FINAL RESULT\n");
+    printf("=================================\n");
+
+    printf("Your Score: %d\n", playerScore);
+    printf("Computer Score: %d\n", computerScore);
+
+    if (playerScore > computerScore)
+    {
+        printf("\nCongratulations! You are the Winner!\n");
+    }
+    else if (computerScore > playerScore)
+    {
+        printf("\nComputer Wins the Game!\n");
+    }
+    else
+    {
+        printf("\nThe Game is a Tie!\n");
+    }
+
+    printf("\nThank you for playing!\n");
+
+    return 0;
+}
